@@ -1,13 +1,28 @@
 package uk.ac.keele.csc30067.coursework;
 
+import java.util.Objects;
+
 import uk.ac.keele.csc30067.airport.Flight;
 import uk.ac.keele.csc30067.airport.legacy.LegacyInboundRecord;
 
-final class LegacyFlightAdapter implements Flight {
+// TODO: replace xxxxxxxx in the @author tag with your 8-digit Student ID
+/**
+ * An arriving flight backed by a legacy inbound record.
+ * Fuel is converted from kilograms to whole minutes using the record's burn rate.
+ *
+ * @author xxxxxxxx
+ */
+public final class LegacyFlight implements Flight {
     private final LegacyInboundRecord record;
 
-    LegacyFlightAdapter(LegacyInboundRecord record) {
-        this.record = record;
+    /**
+     * Adapts an existing legacy record without copying its changing fuel value.
+     *
+     * @param record the inbound record
+     * @throws NullPointerException if the record is null
+     */
+    public LegacyFlight(LegacyInboundRecord record) {
+        this.record = Objects.requireNonNull(record, "record");
     }
 
     @Override
@@ -22,7 +37,7 @@ final class LegacyFlightAdapter implements Flight {
 
     @Override
     public int getFuelRemaining() {
-        return record.getFuelOnBoardKg() / record.getBurnRateKgPerMinute();
+        return Math.floorDiv(record.getFuelOnBoardKg(), record.getBurnRateKgPerMinute());
     }
 
     @Override

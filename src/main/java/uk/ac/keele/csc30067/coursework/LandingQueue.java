@@ -4,7 +4,10 @@
  * ************************/
 package uk.ac.keele.csc30067.coursework;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.PriorityQueue;
 
 import uk.ac.keele.csc30067.airport.Flight;
 import uk.ac.keele.csc30067.airport.FlightQueue;
@@ -15,36 +18,50 @@ import uk.ac.keele.csc30067.airport.FlightQueue;
  * by scheduled arrival time.
  *
  * <p>
- * Incomplete: every method throws an exception until you complete it. You
- * can change the declaration of the class, as long as it keeps its name and
- * its constructor and still implements {@link FlightQueue}.
+ * This sequential queue has unlimited capacity and never blocks. Its order
+ * is rebuilt after each tick because different flights may burn fuel at
+ * different rates.
  *
  * @author xxxxxxxx
  */
 public class LandingQueue implements FlightQueue {
+    private static final Comparator<Flight> ORDER = Comparator.comparingInt(Flight::getFuelRemaining)
+            .thenComparingInt(Flight::getScheduledTime);
+
+    private PriorityQueue<Flight> flights = new PriorityQueue<>(ORDER);
 
     @Override
-    public void add(Flight flight) throws InterruptedException {
-        throw new UnsupportedOperationException("not implemented");
+    public void add(Flight flight) {
+        flights.add(flight);
     }
 
     @Override
-    public Flight remove() throws InterruptedException {
-        throw new UnsupportedOperationException("not implemented");
+    public Flight remove() {
+        return flights.poll();
     }
 
     @Override
     public Flight peek() {
-        throw new UnsupportedOperationException("not implemented");
+        return flights.peek();
     }
 
     @Override
     public void tick() {
-        throw new UnsupportedOperationException("not implemented");
+        flights.forEach(Flight::tick);
+        PriorityQueue<Flight> reordered = new PriorityQueue<>(ORDER);
+        reordered.addAll(flights);
+        flights = reordered;
+    }
+
+    @Override
+    public int size() {
+        return flights.size();
     }
 
     @Override
     public List<Flight> snapshot() {
-        throw new UnsupportedOperationException("not implemented");
+        List<Flight> snapshot = new ArrayList<>(flights);
+        snapshot.sort(ORDER);
+        return snapshot;
     }
 }
