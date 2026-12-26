@@ -10,7 +10,7 @@ import uk.ac.keele.csc30067.airport.FlightQueue;
 import uk.ac.keele.csc30067.airport.SimulationParameters;
 import uk.ac.keele.csc30067.airport.legacy.LegacyInboundRecord;
 
-//TODO: replace xxxxxxxx in @author tag with 8 digit student id
+// TODO: replace xxxxxxxx in the @author tag with your 8-digit Student ID
 /**
  * The concurrent airport of Tasks 3 and 4.
  *
@@ -41,7 +41,7 @@ import uk.ac.keele.csc30067.airport.legacy.LegacyInboundRecord;
  * <p>
  * TODO: acknowledgement of the use of GenAI, or statement that GenAI was not used.
  *
- * @author 2403 8129
+ * @author xxxxxxxx
  */
 public class MyConcurrentAirport extends ConcurrentAirport {
     private final FlightQueue landing = new ConcurrentLandingQueue(SimulationParameters.MAX_LANDING_QUEUE);
@@ -49,13 +49,12 @@ public class MyConcurrentAirport extends ConcurrentAirport {
 
     @Override
     protected Flight createLegacyFlight(LegacyInboundRecord record) {
-        return new LegacyFlightAdapter(record);
+        return new LegacyFlight(record);
     }
 
     @Override
     protected Flight createEmergency(Flight flight) {
-        // TODO (Task 1): return the flight with emergency handling (as in MyAirport)
-        throw new UnsupportedOperationException("not implemented");
+        return flight instanceof EmergencyFlight ? flight : new EmergencyFlight(flight);
     }
 
     @Override
@@ -70,14 +69,12 @@ public class MyConcurrentAirport extends ConcurrentAirport {
 
     @Override
     protected Thread createArrivalHandler(String name) {
-        // TODO (Task 3): return a new arrival handler with the given name
-        throw new UnsupportedOperationException("not implemented");
+        return new ArrivalHandler(name, this);
     }
 
     @Override
     protected Thread createDepartureHandler(String name) {
-        // TODO (Task 3): return a new departure handler with the given name
-        throw new UnsupportedOperationException("not implemented");
+        return new DepartureHandler(name, this);
     }
 
     /**
