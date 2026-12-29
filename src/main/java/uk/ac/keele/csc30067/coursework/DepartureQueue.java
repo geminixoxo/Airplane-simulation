@@ -21,7 +21,7 @@ import uk.ac.keele.csc30067.airport.FlightQueue;
  * This sequential queue has unlimited capacity and never blocks. It accepts
  * any implementation of {@link Flight}.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public class DepartureQueue implements FlightQueue {
     private static final Comparator<Flight> ORDER = Comparator.comparingInt(Flight::getScheduledTime)

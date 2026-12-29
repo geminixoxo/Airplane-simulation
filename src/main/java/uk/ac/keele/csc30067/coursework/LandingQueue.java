@@ -22,7 +22,7 @@ import uk.ac.keele.csc30067.airport.FlightQueue;
  * is rebuilt after each tick because different flights may burn fuel at
  * different rates.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public class LandingQueue implements FlightQueue {
     private static final Comparator<Flight> ORDER = Comparator.comparingInt(Flight::getFuelRemaining)

@@ -12,7 +12,7 @@ package uk.ac.keele.csc30067.coursework;
  * <p>
  * Waiters sleep until the queue has room or a flight, or is closed.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public class ConcurrentLandingQueue extends BoundedFlightQueue {
 

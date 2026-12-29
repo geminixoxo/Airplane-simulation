@@ -14,7 +14,7 @@ import uk.ac.keele.csc30067.airport.Flight;
  * All other operations retain the behavior of the original flight.
  * Applying emergency handling again does not halve the fuel a second time.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public final class EmergencyFlight implements Flight {
     private final Flight flight;

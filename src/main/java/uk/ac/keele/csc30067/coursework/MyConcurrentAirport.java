@@ -41,9 +41,10 @@ import uk.ac.keele.csc30067.airport.legacy.LegacyInboundRecord;
  * <p>
  * TODO: acknowledgement of the use of GenAI, or statement that GenAI was not used.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public class MyConcurrentAirport extends ConcurrentAirport {
+    private final GroundControl control = new GroundControl(this);
     private final FlightQueue landing = new ConcurrentLandingQueue(SimulationParameters.MAX_LANDING_QUEUE);
     private final FlightQueue departure = new ConcurrentDepartureQueue(SimulationParameters.MAX_DEPARTURE_QUEUE);
 
@@ -69,12 +70,12 @@ public class MyConcurrentAirport extends ConcurrentAirport {
 
     @Override
     protected Thread createArrivalHandler(String name) {
-        return new ArrivalHandler(name, this);
+        return new ArrivalHandler(name, this, control);
     }
 
     @Override
     protected Thread createDepartureHandler(String name) {
-        return new DepartureHandler(name, this);
+        return new DepartureHandler(name, this, control);
     }
 
     /**

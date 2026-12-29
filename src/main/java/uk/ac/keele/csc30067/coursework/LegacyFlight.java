@@ -10,7 +10,7 @@ import uk.ac.keele.csc30067.airport.legacy.LegacyInboundRecord;
  * An arriving flight backed by a legacy inbound record.
  * Fuel is converted from kilograms to whole minutes using the record's burn rate.
  *
- * @author xxxxxxxx
+ * @author 24038129
  */
 public final class LegacyFlight implements Flight {
     private final LegacyInboundRecord record;
